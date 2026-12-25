@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert')
+const c=vm.createContext({setInterval(){}})
+for(let file of ['art.js','ui.js'])vm.runInContext(fs.readFileSync(process.argv[2]+'/'+file,'utf8'),c)
+let run=x=>vm.runInContext(x,c)
+for(let [i,t] of [0,50,125,225,350,500,675,875,1100,1350].entries()){
+ assert.equal(run('threshold('+i+')'),t)
+ assert.equal(run('rank('+t+')'),i)
+ if(i)assert.equal(run('rank('+(t-1)+')'),i-1)
+ let html=run('S={seconds:3601,gold:2,visits:1,xp:'+t+'};ledger()')
+ assert.equal((html.match(/class="current"/g)||[]).length,1)
+ assert(!/undefined|NaN/.test(html))
+}
+assert.equal(run('rank(10000)'),9)
+assert.equal(run("S={notes:[{code:'Q2',award:'xp'}]};owned('WQ2').length"),0)
+assert.equal(run("S={notes:[{code:'Q2',award:'xp'}]};owned('Q2').length"),0)
+console.log('All rank edges, progress rendering, maximum and museum OK')
