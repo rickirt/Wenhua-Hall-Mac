@@ -28,23 +28,23 @@ static NSString *DajuEvent(NSDictionary *before,NSDictionary *now,BOOL idle){
  if([now[@"quiet"] boolValue])return nil;
  if(!before)return @"我是大橘。右键点点我，我有话想跟你说。";
  if(![before[@"project_id"] isEqual:now[@"project_id"]])return nil;
- if(idle)return @"我把表停好啦。这段时间留着，等你回来再确认。";
+ if(idle)return @"记好了，等你回来再确认是否录入。";
  NSDictionary *r=now[@"running"];
  if([r isKindOfClass:NSDictionary.class]&&![before[@"running"] isKindOfClass:NSDictionary.class]){
-  NSDictionary *starts=@{@"read":@"你慢慢读，我给你压着书角。",@"listen":@"你安心听。我把小铃铛捂好啦。",@"think":@"想一想也算。今天不用急着有答案。",@"write":@"先写一句也好。改来改去的时候，我也在。",@"check":@"咱们一次只核对一处，别的先放着。",@"discuss":@"来，分我半张书桌。我陪你一起琢磨。"};
-  return starts[r[@"activity"]]?:@"我在这儿陪你，咱们慢慢来。";
+  NSDictionary *starts=@{@"read":@"你陪着你一起慢慢读。",@"listen":@"你安心听。我把小铃铛捂好啦～",@"think":@"聪明的小脑瓜转起来啦。",@"write":@"好耶！写作，我最喜欢了！",@"check":@"来吧，我们来像小侦探一样核实一下。",@"discuss":@"来，分我半张书桌，我和你一起琢磨。"};
+  return starts[r[@"activity"]]?:@"我在这儿陪你，咱们一起来。";
  }
  NSInteger earned=[now[@"seconds"] integerValue]-[before[@"seconds"] integerValue];
  if(earned>0){
   NSString *duration=DajuDuration(earned);
-  return [NSString stringWithFormat:@"这 %@ 已经记好啦。哪怕后来推翻了结论，这份投入也算数。",duration];
+  return [NSString stringWithFormat:@"这 %@ 已经记好啦。这份投入算数的。",duration];
  }
  if([before[@"running"] isKindOfClass:NSDictionary.class]&&![r isKindOfClass:NSDictionary.class]){
-  return [now[@"pending"] integerValue]>[before[@"pending"] integerValue]?@"时间已留好。歇一歇吧，我替你守着书桌。":@"好，咱们先歇一会儿。";
+  return [now[@"pending"] integerValue]>[before[@"pending"] integerValue]?@"歇一歇吧，我在书桌旁边等你。":@"好，咱们先放松下筋骨。";
  }
  if([now[@"notes"] count]>[before[@"notes"] count]){
   NSDictionary *n=[now[@"notes"] firstObject];
-  return @{@"Q1":@"你把一个反例留了下来。它能帮你看清结论的边界。",@"Q2":@"换个角度看问题，哪怕还没定论，也有收获。",@"Q3":@"你回到原始材料核过了。这一步让判断更有依据。",@"Q4":@"你愿意修正原来的说法，这也是研究的一部分。",@"R1":@"这个问题有着落啦。以后再卡住，可以回来看看这一次。",@"R2":@"这一段走完了。要不要跟我一起伸个懒腰？",@"R3":@"这一站值得好好记住。我举爪，跟你击个掌！",@"G1":@"知道什么时候该停下来，也是在照顾自己。",@"G2":@"找到人一起想办法，就不用一个人扛着了。",@"G3":@"你又回来啦。我给你留了窗边的位置。"}[n[@"code"]];
+  return @{@"Q1":@"这个反例可以帮你看清结论的边界。",@"Q2":@"换个角度看问题，哪怕还没定论，也有收获。",@"Q3":@"这一步让判断更有依据。",@"Q4":@"修正原来的说法也很棒。",@"R1":@"这个问题有着落啦。以后再卡住，就用它来夯实信心。",@"R2":@"告一段落！要不要跟我一起伸个懒腰？",@"R3":@"值得纪念！举爪，跟你击个掌！",@"G1":@"知道什么时候该停下来，是好好照顾自己的第一步。",@"G2":@"集思广益，超棒的。",@"G3":@"来吧，给你占了位置。"}[n[@"code"]];
  }
  if([now[@"next_step"] length]&&![now[@"next_step"] isEqual:before[@"next_step"]])return @"书签夹好了。下次回来，不用从头想起。";
  return nil;
@@ -65,6 +65,6 @@ static NSString *DajuMemory(NSDictionary *s,NSUInteger index){
   return [NSString stringWithFormat:@"%@ 的题记\n「%@」",date,fact];
  }
  NSInteger total=[s[@"seconds"] integerValue];
- if(total>0)return [NSString stringWithFormat:@"你已经确认了 %@ 的投入。今天卡在这里，也抹不掉之前走过的路。",DajuDuration(total)];
+ if(total>0)return [NSString stringWithFormat:@"你已经确认了 %@ 的投入。今天卡在这里，也不会抹掉之前走过的路。",DajuDuration(total)];
  return @"还没有可回看的研究题记。没关系，今天可以先从一个小问题开始。";
 }
